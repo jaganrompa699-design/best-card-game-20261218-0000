@@ -1,3 +1,9 @@
+// Tide & Thorn — a duel of four suits (Ember, Tide, Thorn, Star), an original
+// card game against the Keeper: suit chains reward playing one suit in a row,
+// Guard/Swift/Drain/Venom creatures fight over a 4-wide board, and targeted
+// spells, energy growth and fatigue decide who reaches 0 life first. The game
+// itself is plain static files under game/ (canvas + ES modules, synthesized
+// sound, no network); this program hands it in as described below.
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
