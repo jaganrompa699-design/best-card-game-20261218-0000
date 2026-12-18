@@ -15,13 +15,13 @@ export const CARDS = [
   { id: 'ember-knight', name: 'Ember Knight', suit: 'ember', cost: 4, kind: 'creature', atk: 4, hp: 4, kw: ['guard'], text: 'Guard. Must be attacked first.' },
   { id: 'pyre-drake', name: 'Pyre Drake', suit: 'ember', cost: 6, kind: 'creature', atk: 6, hp: 5, kw: [], onPlay: 'spark', text: 'Arrival: 2 damage to a foe.' },
   { id: 'spark-bolt', name: 'Spark Bolt', suit: 'ember', cost: 2, kind: 'spell', effect: 'bolt', amount: 3, target: 'any', text: 'Deal 3 damage to any target.' },
-  { id: 'wildfire', name: 'Wildfire', suit: 'ember', cost: 4, kind: 'spell', effect: 'wave', amount: 2, target: 'none', text: 'Deal 2 damage to every enemy creature.' },
+  { id: 'wildfire', name: 'Wildfire', suit: 'ember', cost: 4, kind: 'spell', effect: 'wave', amount: 2, target: 'none', text: '2 damage to all enemy creatures (or the Keeper if none).' },
 
   { id: 'tide-sprite', name: 'Tide Sprite', suit: 'tide', cost: 1, kind: 'creature', atk: 1, hp: 2, kw: [], onPlay: 'draw', text: 'Arrival: draw a card.' },
   { id: 'reef-turtle', name: 'Reef Turtle', suit: 'tide', cost: 3, kind: 'creature', atk: 2, hp: 5, kw: ['guard'], text: 'Guard. A living wall.' },
   { id: 'storm-serpent', name: 'Storm Serpent', suit: 'tide', cost: 5, kind: 'creature', atk: 5, hp: 5, kw: ['swift'], text: 'Swift. Strikes from the deep.' },
   { id: 'moon-jelly', name: 'Moon Jelly', suit: 'tide', cost: 2, kind: 'creature', atk: 2, hp: 3, kw: ['drain'], text: 'Drain. Its damage heals you.' },
-  { id: 'riptide', name: 'Riptide', suit: 'tide', cost: 3, kind: 'spell', effect: 'wave', amount: 2, target: 'none', text: 'Deal 2 damage to every enemy creature.' },
+  { id: 'riptide', name: 'Riptide', suit: 'tide', cost: 3, kind: 'spell', effect: 'wave', amount: 2, target: 'none', text: '2 damage to all enemy creatures (or the Keeper if none).' },
   { id: 'deep-mend', name: 'Deep Mend', suit: 'tide', cost: 2, kind: 'spell', effect: 'mend', amount: 5, target: 'none', text: 'Restore 5 life. Draw a card.' },
 
   { id: 'thorn-sprout', name: 'Thorn Sprout', suit: 'thorn', cost: 1, kind: 'creature', atk: 1, hp: 3, kw: ['guard'], text: 'Guard. Small, stubborn.' },

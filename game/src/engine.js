@@ -80,6 +80,7 @@ export function beginTurn(state, side, first = false) {
   p.chain = 0;
   for (const c of p.board) { c.ready = true; c.exhausted = false; }
   if (!first) drawCards(state, side, 1);
+  checkWinner(state); // fatigue on the draw can end the duel
   state.selectedHand = -1;
   state.selectedCreature = null;
   state.pendingSpell = null;
@@ -105,6 +106,9 @@ export function playCard(state, side, handIndex) {
   if (!card) return 'No such card.';
   const why = canPlay(state, side, card);
   if (why) return why;
+  if (card.kind === 'spell' && card.def.target === 'ally' && p.board.length === 0) {
+    return `${card.def.name} needs one of your creatures on the board.`;
+  }
   if (card.kind === 'spell' && card.def.target !== 'none' && side === 'you' && !state.spellTarget) {
     state.pendingSpell = { handIndex, card };
     state.message = `Choose a target for ${card.def.name} (click a creature or a hero).`;
@@ -163,7 +167,7 @@ export function resolveSpell(state, side, card, bonus, target) {
     case 'wave': {
       logEvent(state, `${p.name} casts ${card.def.name} on every enemy creature for ${amount}${chainNote}.`);
       for (const c of [...state[other].board]) hurtCreature(state, other, c, amount);
-      if (state[other].board.length === 0) damageHero(state, other, 2, card.def.name);
+      if (state[other].board.length === 0) damageHero(state, other, amount, card.def.name);
       break;
     }
     case 'mend':
@@ -215,6 +219,7 @@ export function healHero(state, side, amount) {
 }
 
 export function sweepDead(state) {
+  if (state.selectedCreature && state.selectedCreature.hp <= 0) state.selectedCreature = null;
   for (const side of ['you', 'foe']) {
     const p = state[side];
     const dead = p.board.filter((c) => c.hp <= 0);
@@ -231,6 +236,7 @@ export function guardsOf(state, side) {
 // Attack with a ready creature. target: {creature} or {hero:true}.
 export function attack(state, side, attacker, target) {
   const other = side === 'you' ? 'foe' : 'you';
+  if (!state[side].board.includes(attacker)) return 'That creature is no longer on the board.';
   if (!attacker.ready || attacker.exhausted) return 'That creature cannot attack yet.';
   const guards = guardsOf(state, other);
   if (guards.length && !(target.creature && guards.includes(target.creature))) {

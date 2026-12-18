@@ -77,6 +77,11 @@ function toTitle() {
 
 function tryPlayHand(index) {
   if (state.screen !== 'table' || state.active !== 'you' || state.winner) return;
+  if (state.pendingSpell) {
+    state.message = `Choose a target for ${state.pendingSpell.card.def.name} first (Esc cancels).`;
+    sfx.error();
+    return;
+  }
   const card = state.you.hand[index];
   if (!card) return;
   const chainBefore = state.you.chain;
@@ -113,8 +118,8 @@ function resolvePendingTarget(zone) {
     sfx.error();
     return true;
   }
-  if (card.def.target === 'any' && target.hero && target.side === 'you' && card.def.effect === 'bolt') {
-    state.message = 'Spark Bolt your own face? Choose the Keeper or a creature.';
+  if (card.def.target === 'any' && target.hero && target.side === 'you') {
+    state.message = `${card.def.name} your own face? Choose the Keeper or a creature.`;
     sfx.error();
     return true;
   }
@@ -125,6 +130,7 @@ function resolvePendingTarget(zone) {
   // playCard checks pendingSpell for the target prompt; with it cleared and
   // spellTarget set, targeted spells resolve immediately.
   const result = playCard(state, 'you', index);
+  state.spellTarget = null;
   if (result && result !== 'needs-target') {
     state.message = result;
     sfx.error();
